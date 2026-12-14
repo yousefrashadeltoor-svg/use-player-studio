@@ -1,0 +1,68 @@
+name: Deploy USE PLAYER to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Build static export (offline PWA)
+        env:
+          NEXT_PUBLIC_STATIC_EXPORT: "1"
+          NEXT_PUBLIC_BASE_PATH: "/${{ github.event.repository.name }}"
+        run: |
+          node scripts/prepare-pages.mjs
+          npm run build
+          node scripts/gen-sw.mjs
+
+      - name: Verify offline artifacts exist
+        run: |
+          test -f out/index.html
+          test -f out/sw.js
+          test -f out/manifest.webmanifest
+          test -f out/vendor/pdf/pdf.worker.min.mjs
+          test -f out/vendor/tessdata/ara.traineddata.gz
+          ls -la out | head -30
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

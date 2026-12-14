@@ -1,0 +1,25 @@
+{
+  "name": "USE PLAYER — مشغل الوسائط الذكي",
+  "short_name": "USE PLAYER",
+  "description": "مشغل صوت وفيديو ومستندات وصور احترافي يعمل أوفلاين بالكامل مع مساعد ذكي محلي. تطوير Joseph MR.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#070b16",
+  "theme_color": "#8b5cf6",
+  "categories": ["music", "video", "productivity", "utilities"],
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "الموسيقى", "url": "./#music", "description": "مشغل الموسيقى" },
+    { "name": "المساعد الذكي", "url": "./#assistant", "description": "المساعد المحلي" },
+    { "name": "الروابط", "url": "./#links", "description": "تشغيل الروابط الخارجية" }
+  ]
+}
